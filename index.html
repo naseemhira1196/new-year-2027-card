@@ -13,14 +13,7 @@
       background: radial-gradient(ellipse at 50% 10%, #625b53, #242125 60%, #121116);
       color: #2b221e; font-family: Georgia, "Times New Roman", serif;
     }
-    .lights {
-      position: fixed; inset: -50%; pointer-events: none;
-      background: conic-gradient(from 15deg at 50% 50%, transparent 0deg, #f8c57525 13deg, transparent 27deg,
-        transparent 80deg, #d2e8ff20 96deg, transparent 111deg, transparent 165deg,
-        #eab5d526 180deg, transparent 195deg, transparent 255deg, #f8e6ab20 270deg, transparent 285deg);
-      animation: sweep 12s linear infinite;
-    }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    #glitter { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
     main { position: relative; z-index: 1; width: min(91vw, 460px); padding: 28px 0; text-align: center; }
     .card {
       position: relative; overflow: hidden; min-height: 650px;
@@ -49,20 +42,16 @@
       position: absolute; inset: -3%; width: 106%; height: 106%;
       object-fit: cover; pointer-events: none;
     }
-    .reflections {
-      position: absolute; z-index: 1; inset: 0; pointer-events: none; mix-blend-mode: screen;
-      background: radial-gradient(ellipse at 18% 24%, #fff8ccbe 0, #eac57c4d 3%, transparent 14%),
-        radial-gradient(ellipse at 82% 36%, #eef7ffb0 0, #a5c2ee40 4%, transparent 16%),
-        radial-gradient(ellipse at 30% 70%, #ffe1efaa 0, #de9bbe38 4%, transparent 15%),
-        radial-gradient(ellipse at 75% 82%, #fff7c0bb 0, #f8d38845 3%, transparent 14%);
-      animation: reflections 7s ease-in-out infinite alternate;
+    #reflections {
+      position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; mix-blend-mode: screen;
     }
     .rays {
       position: absolute; z-index: 1; inset: 0; pointer-events: none; mix-blend-mode: screen;
       background: conic-gradient(from 0deg at 53px 49px,
-        transparent 0deg 103deg, #fff5ca55 110deg, transparent 117deg 132deg,
-        #d8eaff55 139deg, transparent 146deg 159deg, #ffeac066 166deg,
-        transparent 173deg 187deg, #fff2dd55 194deg, transparent 201deg 360deg);
+        transparent 0deg 103deg, #f8faff35 110deg, transparent 117deg 132deg,
+        #d8eaff44 139deg, transparent 146deg 159deg, #faf7ff38 166deg,
+        transparent 173deg 187deg, #f4f6ff33 194deg, transparent 201deg 360deg);
       transform-origin: 53px 49px;
       animation: rays 8s ease-in-out infinite alternate;
     }
@@ -83,18 +72,9 @@
     .disco-ball {
       position: absolute; top: 18px; left: 0; width: 62px; height: 62px;
       border-radius: 50%; overflow: hidden; border: 1px solid #fff9;
-      background: #5c5a59; box-shadow: 0 0 18px #fff9, 0 5px 14px #0009;
+      background: #292b31; box-shadow: 0 0 14px #e8f1ff99, 0 0 25px #c7d9ff44, 0 5px 14px #0009;
     }
-    .disco-ball::before {
-      content: ""; position: absolute; inset: 0;
-      background: url("inspiration.png") 60% 31% / 447% auto no-repeat;
-      animation: turn 3.5s ease-in-out infinite alternate;
-    }
-    .disco-ball::after {
-      content: ""; position: absolute; inset: -30%;
-      background: linear-gradient(110deg, transparent 25%, #fff9 39%, transparent 48%, #fff6 62%, transparent 70%);
-      animation: shimmer 2.6s linear infinite;
-    }
+    #mirror-ball { display: block; width: 100%; height: 100%; }
     #greeting {
       margin: 130px 24px; padding: 35px 20px;
       background: #fffaf0ea; border: 1px solid #fff; border-radius: 12px;
@@ -128,27 +108,22 @@
     [hidden] { display: none !important; }
     .reveal { animation: rise .9s both; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes sweep { to { transform: rotate(360deg); } }
-    @keyframes turn { from { background-position: 58% 31%; } to { background-position: 62% 31%; } }
-    @keyframes shimmer { from { transform: translateX(-55%) rotate(10deg); } to { transform: translateX(55%) rotate(10deg); } }
-    @keyframes reflections { from { transform: translate(-10%, -8%) rotate(-12deg) scale(1.15); opacity: .55; } to { transform: translate(10%, 8%) rotate(16deg) scale(1.25); opacity: .95; } }
     @keyframes rays { from { transform: rotate(-7deg); opacity: .6; } to { transform: rotate(9deg); opacity: .95; } }
     @media (max-width: 420px) { .card, #cover { min-height: 610px; } #greeting { margin: 110px 18px; } }
-    @media (prefers-reduced-motion: reduce) { .reveal, .lights, .reflections, .rays, .disco-ball::before, .disco-ball::after { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .reveal, .rays { animation: none; } }
   </style>
 </head>
 <body>
   <canvas id="glitter" aria-hidden="true"></canvas>
-  <div class="lights" aria-hidden="true"></div>
   <main>
     <div class="card">
       <img class="inspiration" src="inspiration.png" alt="">
-      <div class="reflections" aria-hidden="true"></div>
+      <canvas id="reflections" aria-hidden="true"></canvas>
       <div class="rays" aria-hidden="true"></div>
       <div class="inside">
         <div id="cover">
           <div class="cover-heading"><h1 class="cover-title">Cheers to <em>2027</em></h1></div>
-          <div class="disco-rig" aria-hidden="true"><div class="disco-ball"></div></div>
+          <div class="disco-rig" aria-hidden="true"><div class="disco-ball"><canvas id="mirror-ball"></canvas></div></div>
           <button id="open" type="button">OPEN YOUR CARD ✦</button>
         </div>
         <div id="greeting" hidden>
@@ -166,6 +141,84 @@
     const ctx = canvas.getContext('2d');
     const colors = ['#ffffff', '#fff8dd', '#f5daa1', '#d2a84e', '#e3e1dd', '#b6b8bf', '#f7e9c2'];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const card = document.querySelector('.card');
+    const reflectionCanvas = document.getElementById('reflections');
+    const reflectionCtx = reflectionCanvas.getContext('2d');
+    const ballCanvas = document.getElementById('mirror-ball');
+    const ballCtx = ballCanvas.getContext('2d');
+    let cardWidth = 0, cardHeight = 0, discoFrame = 0;
+    function resizeDisco() {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      cardWidth = card.clientWidth; cardHeight = card.clientHeight;
+      reflectionCanvas.width = Math.round(cardWidth * ratio);
+      reflectionCanvas.height = Math.round(cardHeight * ratio);
+      reflectionCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ballCanvas.width = Math.round(62 * ratio);
+      ballCanvas.height = Math.round(62 * ratio);
+      ballCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (reducedMotion.matches) drawDisco(0);
+    }
+    function drawDisco(time) {
+      const phase = time / 24000 * Math.PI * 2;
+      ballCtx.clearRect(0, 0, 62, 62);
+      ballCtx.save();
+      ballCtx.beginPath(); ballCtx.arc(31, 31, 30, 0, Math.PI * 2); ballCtx.clip();
+      const shade = ballCtx.createRadialGradient(22, 17, 1, 31, 31, 34);
+      shade.addColorStop(0, '#d6dbe2'); shade.addColorStop(.45, '#68727b'); shade.addColorStop(1, '#161b23');
+      ballCtx.fillStyle = shade; ballCtx.fillRect(0, 0, 62, 62);
+      const rows = 12, cols = 24;
+      function project(lat, lon) {
+        return [31 + 29 * Math.sin(lon) * Math.cos(lat), 31 + 29 * Math.sin(lat)];
+      }
+      for (let row = 0; row < rows; row++) {
+        const lat = -Math.PI / 2 + (row + .5) * Math.PI / rows;
+        const lat0 = -Math.PI / 2 + (row + .04) * Math.PI / rows;
+        const lat1 = -Math.PI / 2 + (row + .96) * Math.PI / rows;
+        for (let col = 0; col < cols; col++) {
+          const lon = (col + .5) * Math.PI * 2 / cols + phase;
+          if (Math.cos(lon) <= 0) continue;
+          const lon0 = (col + .04) * Math.PI * 2 / cols + phase;
+          const lon1 = (col + .96) * Math.PI * 2 / cols + phase;
+          const points = [project(lat0, lon0), project(lat0, lon1), project(lat1, lon1), project(lat1, lon0)];
+          const glint = Math.max(0, Math.cos(lon + .65) * Math.cos(lat + .5)) ** 9;
+          const variation = (Math.sin(col * 23.7 + row * 17.3) + 1) * 23;
+          const tone = Math.min(255, Math.round(44 + Math.cos(lon) * Math.cos(lat) * 80 + variation + glint * 105));
+          ballCtx.fillStyle = `rgb(${tone}, ${Math.min(255, tone + 3)}, ${Math.min(255, tone + 9)})`;
+          ballCtx.beginPath(); ballCtx.moveTo(...points[0]);
+          points.slice(1).forEach(point => ballCtx.lineTo(...point));
+          ballCtx.closePath(); ballCtx.fill();
+        }
+      }
+      ballCtx.restore();
+
+      reflectionCtx.clearRect(0, 0, cardWidth, cardHeight);
+      for (let i = 0; i < 38; i++) {
+        const seed = i * 2.39996;
+        const x = cardWidth * (.1 + .8 * ((i * 37 % 97) / 97)) + Math.sin(phase * (1 + i % 2) + seed) * cardWidth * .07;
+        const y = cardHeight * (.12 + .8 * ((i * 53 % 101) / 101)) + Math.cos(phase * (1 + i % 3) + seed) * cardHeight * .045;
+        const glow = .18 + .16 * (1 + Math.sin(phase * (1 + i % 3) + seed)) / 2;
+        const radius = 3 + i % 4;
+        const color = i % 5 === 0 ? '219,227,255' : i % 7 === 0 ? '249,223,246' : '255,255,255';
+        const halo = reflectionCtx.createRadialGradient(x, y, 0, x, y, radius * 2.5);
+        halo.addColorStop(0, `rgba(${color},${glow})`); halo.addColorStop(1, `rgba(${color},0)`);
+        reflectionCtx.fillStyle = halo; reflectionCtx.fillRect(x - radius * 2.5, y - radius * 2.5, radius * 5, radius * 5);
+        reflectionCtx.fillStyle = `rgba(${color},${glow * 1.6})`;
+        reflectionCtx.fillRect(x - 1, y - 1, 2, 2);
+      }
+    }
+    function animateDisco(time) {
+      drawDisco(time);
+      discoFrame = requestAnimationFrame(animateDisco);
+    }
+    function syncMotion() {
+      cancelAnimationFrame(discoFrame);
+      if (reducedMotion.matches) drawDisco(0);
+      else discoFrame = requestAnimationFrame(animateDisco);
+    }
+    new ResizeObserver(resizeDisco).observe(card);
+    reducedMotion.addEventListener('change', syncMotion);
+    resizeDisco();
+    syncMotion();
     let pieces = [], frame = 0, width = 0, height = 0;
     function resize() {
       const ratio = Math.min(devicePixelRatio || 1, 2);
