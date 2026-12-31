@@ -117,6 +117,7 @@
     }
     .note p { margin: 0; }
     .subtle { color: #4a403a; font-size: 15px; }
+    .signature { margin: 24px 0 0; color: #88672e; font-size: 22px; font-style: italic; }
     button {
       margin-top: 21px; padding: 15px 25px; border: 1px solid #f3dfb2; border-radius: 999px;
       background: #382d29; color: #fff3da; font: 600 12px system-ui, sans-serif;
@@ -155,7 +156,7 @@
           <h1>Happy New<br><em>Year!</em></h1>
           <div class="note"><p>Thank you for being part of my 2026 year, can't wait to make more memories in 2027. Forever grateful for you</p></div>
           <p class="subtle">Here's to making 2027 shine ✦</p>
-          <button id="again" type="button">GLITTER BOMB AGAIN ✦</button>
+          <p class="signature">Love, Hira</p>
         </div>
       </div>
     </div>
@@ -224,7 +225,6 @@
       greeting.classList.add('reveal');
       burst();
     });
-    document.getElementById('again').addEventListener('click', burst);
     addEventListener('resize', resize);
     resize();
   </script>
