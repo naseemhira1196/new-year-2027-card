@@ -88,7 +88,7 @@
     .disco-ball::before {
       content: ""; position: absolute; inset: 0;
       background: url("inspiration.png") 60% 31% / 447% auto no-repeat;
-      animation: turn 14s linear infinite;
+      animation: turn 3.5s ease-in-out infinite alternate;
     }
     .disco-ball::after {
       content: ""; position: absolute; inset: -30%;
@@ -128,7 +128,7 @@
     .reveal { animation: rise .9s both; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes sweep { to { transform: rotate(360deg); } }
-    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes turn { from { background-position: 58% 31%; } to { background-position: 62% 31%; } }
     @keyframes shimmer { from { transform: translateX(-55%) rotate(10deg); } to { transform: translateX(55%) rotate(10deg); } }
     @keyframes reflections { from { transform: translate(-10%, -8%) rotate(-12deg) scale(1.15); opacity: .55; } to { transform: translate(10%, 8%) rotate(16deg) scale(1.25); opacity: .95; } }
     @keyframes rays { from { transform: rotate(-7deg); opacity: .6; } to { transform: rotate(9deg); opacity: .95; } }
