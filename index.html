@@ -3,71 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#110c29">
+  <meta name="theme-color" content="#292524">
   <title>A little New Year's surprise</title>
   <style>
     * { box-sizing: border-box; }
     html, body { min-height: 100%; margin: 0; }
     body {
       display: grid; place-items: center; overflow-x: hidden;
-      background: radial-gradient(ellipse at 50% 10%, #3b245c, #17132d 48%, #090b19);
-      color: #fff8f1; font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 10%, #625b53, #242125 60%, #121116);
+      color: #2b221e; font-family: Georgia, "Times New Roman", serif;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none;
-      background-image: radial-gradient(#fff9 1px, transparent 1.5px), radial-gradient(#ffdc9980 1px, transparent 1.5px);
-      background-size: 93px 93px, 151px 151px; background-position: 0 0, 37px 52px;
+    .lights {
+      position: fixed; inset: -50%; pointer-events: none;
+      background: conic-gradient(from 15deg at 50% 50%, transparent 0deg, #f8c57525 13deg, transparent 27deg,
+        transparent 80deg, #d2e8ff20 96deg, transparent 111deg, transparent 165deg,
+        #eab5d526 180deg, transparent 195deg, transparent 255deg, #f8e6ab20 270deg, transparent 285deg);
+      animation: sweep 12s linear infinite;
     }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-    main { position: relative; z-index: 1; width: min(90vw, 540px); padding: 48px 0; text-align: center; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    main { position: relative; z-index: 1; width: min(91vw, 460px); padding: 28px 0; text-align: center; }
     .card {
-      padding: clamp(36px, 8vw, 64px) clamp(24px, 7vw, 52px);
-      border: 1px solid #e8ca9077; border-radius: 24px;
-      background: linear-gradient(150deg, #332447ed, #17152df5);
-      box-shadow: 0 24px 80px #0008, inset 0 0 45px #f7c8740a;
+      position: relative; overflow: hidden; min-height: 650px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid #fff9; border-radius: 30px;
+      background:
+        repeating-linear-gradient(90deg, #fff5 0 1px, transparent 1px 5px, #705c4430 5px 6px, #fff8 7px 8px, #6d717838 9px 10px, transparent 10px 14px),
+        repeating-linear-gradient(90deg, #c0c6c7, #f8f3e8 3px, #9ea6a8 5px, #e0dbd1 8px, #afb6b6 12px);
+      box-shadow: 0 30px 90px #0009, inset 0 0 0 7px #ffffff42;
     }
-    .eyebrow { color: #eac994; text-transform: uppercase; letter-spacing: .3em; font: 11px/1.6 system-ui, sans-serif; }
-    .sparkle { font-size: 38px; color: #f7d99e; margin: 12px 0 8px; }
-    h1 { font-weight: normal; font-size: clamp(39px, 10vw, 62px); line-height: 1.08; margin: 18px 0; }
-    h1 span { color: #f6d79d; }
-    p { font-size: 18px; line-height: 1.7; color: #f1e7e4; }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 20% 15%, #fff 0 1px, transparent 3px),
+        radial-gradient(circle at 73% 36%, #fff 0 1px, transparent 4px),
+        radial-gradient(circle at 33% 70%, #fff9 0 2px, transparent 5px);
+      background-size: 87px 94px, 123px 135px, 157px 167px;
+    }
+    .star { position: absolute; z-index: 1; color: #aa7b34; text-shadow: 0 1px #fff3d4, 0 3px 6px #73572c88; line-height: 1; pointer-events: none; }
+    .star.a { top: 3%; left: 7%; font-size: 67px; }
+    .star.b { top: 8%; right: 7%; font-size: 49px; }
+    .star.c { top: 40%; left: 4%; font-size: 38px; }
+    .star.d { top: 44%; right: 4%; font-size: 62px; }
+    .star.e { bottom: 4%; left: 9%; font-size: 51px; }
+    .star.f { bottom: 5%; right: 9%; font-size: 66px; }
+    .inspiration {
+      position: absolute; inset: -3%; width: 106%; height: 106%;
+      object-fit: cover; pointer-events: none;
+    }
+    .inside { position: relative; z-index: 2; width: 100%; align-self: stretch; }
+    #cover {
+      min-height: 650px; display: flex; flex-direction: column; justify-content: space-between;
+      align-items: center; padding: 34px 26px 35px;
+      background: linear-gradient(#fff9, transparent 25%, transparent 68%, #fff9);
+    }
+    .disco-ball {
+      position: absolute; top: 125px; right: 24px; width: 70px; height: 70px;
+      border-radius: 50%; overflow: hidden; border: 1px solid #fff9;
+      background: radial-gradient(circle at 30% 23%, #fff, #c0c6c7 32%, #494c50 70%, #15171c);
+      box-shadow: 0 0 18px #fff9, 0 5px 14px #0007;
+    }
+    .disco-ball::before {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 7px, #181a1cb0 8px 9px),
+        repeating-linear-gradient(0deg, transparent 0 6px, #202125a0 7px 8px);
+      animation: turn 3s ease-in-out infinite alternate;
+    }
+    .disco-ball::after {
+      content: ""; position: absolute; inset: -30%;
+      background: linear-gradient(110deg, transparent 25%, #fff9 39%, transparent 48%, #fff6 62%, transparent 70%);
+      animation: shimmer 2.6s linear infinite;
+    }
+    #greeting {
+      margin: 130px 24px; padding: 35px 20px;
+      background: #fffaf0ea; border: 1px solid #fff; border-radius: 12px;
+      box-shadow: 0 12px 35px #30282044;
+    }
+    .eyebrow { color: #6d512b; text-transform: uppercase; letter-spacing: .24em; font: 600 10px/1.6 system-ui, sans-serif; }
+    h1 { font-weight: normal; font-size: clamp(42px, 10vw, 56px); line-height: 1; margin: 12px 0; letter-spacing: -.035em; }
+    h1 em { font-weight: normal; color: #88672e; }
+    .cover-title { margin-bottom: 0; }
+    p { font-size: 17px; line-height: 1.65; }
+    .note {
+      margin: 25px auto 8px; padding: 22px 24px; max-width: 325px;
+      background: #fffcf0d9; border: 1px solid #fff9;
+      box-shadow: 0 8px 25px #61564122; border-radius: 4px;
+    }
+    .note p { margin: 0; }
+    .subtle { color: #4a403a; font-size: 15px; }
     button {
-      margin-top: 20px; padding: 15px 28px; border: 0; border-radius: 999px;
-      background: #f3d09a; color: #251934; font: 600 14px system-ui, sans-serif;
-      cursor: pointer; box-shadow: 0 5px 25px #eec98635;
+      margin-top: 21px; padding: 15px 25px; border: 1px solid #f3dfb2; border-radius: 999px;
+      background: #382d29; color: #fff3da; font: 600 12px system-ui, sans-serif;
+      letter-spacing: .08em; cursor: pointer; box-shadow: 0 5px 18px #3b2a1c44;
     }
-    button:hover { background: #ffe2b4; }
-    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    button:hover { background: #604b39; }
+    button:focus-visible { outline: 3px solid #30231c; outline-offset: 4px; }
     [hidden] { display: none !important; }
-    .reveal { animation: rise .8s both; }
+    .reveal { animation: rise .9s both; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    @keyframes turn { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+    @keyframes shimmer { from { transform: translateX(-55%) rotate(10deg); } to { transform: translateX(55%) rotate(10deg); } }
+    @media (max-width: 420px) { .card, #cover { min-height: 610px; } #greeting { margin: 110px 18px; } }
+    @media (prefers-reduced-motion: reduce) { .reveal, .lights, .disco-ball::before, .disco-ball::after { animation: none; } }
   </style>
 </head>
 <body>
-  <canvas id="confetti" aria-hidden="true"></canvas>
+  <canvas id="glitter" aria-hidden="true"></canvas>
+  <div class="lights" aria-hidden="true"></div>
   <main>
     <div class="card">
-      <div id="cover">
-        <div class="eyebrow">A little surprise for you</div>
-        <div class="sparkle" aria-hidden="true">✦</div>
-        <h1>Here's to <span>2027</span></h1>
-        <p>Something special is waiting inside.</p>
-        <button id="open" type="button">Open your card ✨</button>
-      </div>
-      <div id="greeting" hidden>
-        <div class="eyebrow">A fresh start, together</div>
-        <div class="sparkle" aria-hidden="true">✦ ✧ ✦</div>
-        <h1>Happy New <span>Year!</span></h1>
-        <p>Thank you for being part of my 2026 year, can't wait to make more memories in 2027. Forever grateful for you</p>
-        <button id="again" type="button">Celebrate again ✨</button>
+      <img class="inspiration" src="inspiration.png" alt="">
+      <div class="inside">
+        <div id="cover">
+          <div><div class="eyebrow">A little surprise for you</div><h1 class="cover-title">Cheers to <em>2027</em></h1></div>
+          <div class="disco-ball" aria-hidden="true"></div>
+          <button id="open" type="button">OPEN YOUR CARD ✦</button>
+        </div>
+        <div id="greeting" hidden>
+          <div class="eyebrow">A fresh start, together</div>
+          <h1>Happy New<br><em>Year!</em></h1>
+          <div class="note"><p>Thank you for being part of my 2026 year, can't wait to make more memories in 2027. Forever grateful for you</p></div>
+          <p class="subtle">Here's to making 2027 shine ✦</p>
+          <button id="again" type="button">GLITTER BOMB AGAIN ✦</button>
+        </div>
       </div>
     </div>
   </main>
   <script>
-    const canvas = document.getElementById('confetti');
+    const canvas = document.getElementById('glitter');
     const ctx = canvas.getContext('2d');
-    const colors = ['#ffd477', '#f7a7c7', '#b69bff', '#ffffff', '#80e7d4', '#ff8b79'];
+    const colors = ['#ffffff', '#fff8dd', '#f5daa1', '#d2a84e', '#e3e1dd', '#b6b8bf', '#f7e9c2'];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let pieces = [], frame = 0, width = 0, height = 0;
     function resize() {
@@ -80,24 +144,41 @@
       if (reducedMotion.matches) return;
       cancelAnimationFrame(frame);
       resize();
-      pieces = Array.from({ length: 340 }, () => {
+      const count = width < 500 ? 550 : 850;
+      pieces = Array.from({ length: count }, (_, i) => {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 5 + Math.random() * 18;
+        const speed = 3 + Math.random() * 22;
         return {
-          x: width / 2, y: height * .42, vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 7, size: 5 + Math.random() * 9,
-          spin: Math.random() * 6, turn: (Math.random() - .5) * .3,
-          color: colors[Math.floor(Math.random() * colors.length)], life: 130 + Math.random() * 90
+          x: width / 2 + (Math.random() - .5) * 55,
+          y: height * .42 + (Math.random() - .5) * 55,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 6,
+          size: 1 + Math.random() * (i % 7 === 0 ? 8 : 4),
+          rotation: Math.random() * Math.PI, spin: (Math.random() - .5) * .2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 130 + Math.random() * 210, phase: Math.random() * 6,
+          star: i % 9 === 0
         };
       });
       function draw() {
         ctx.clearRect(0, 0, width, height);
         pieces = pieces.filter(p => p.life > 0 && p.y < height + 40);
         for (const p of pieces) {
-          p.x += p.vx; p.y += p.vy; p.vy += .13; p.vx *= .992; p.spin += p.turn; p.life--;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
-          ctx.globalAlpha = Math.min(1, p.life / 30); ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
+          p.x += p.vx; p.y += p.vy; p.vy += .055; p.vx *= .991;
+          p.rotation += p.spin; p.phase += .15; p.life--;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+          ctx.globalAlpha = Math.min(1, p.life / 40) * (.45 + .55 * Math.abs(Math.sin(p.phase)));
+          ctx.fillStyle = p.color;
+          if (p.star) {
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size * 1.8); ctx.lineTo(p.size * .23, -p.size * .23);
+            ctx.lineTo(p.size * 1.2, 0); ctx.lineTo(p.size * .23, p.size * .23);
+            ctx.lineTo(0, p.size * 1.8); ctx.lineTo(-p.size * .23, p.size * .23);
+            ctx.lineTo(-p.size * 1.2, 0); ctx.lineTo(-p.size * .23, -p.size * .23);
+            ctx.closePath(); ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          }
+          ctx.restore();
         }
         if (pieces.length) frame = requestAnimationFrame(draw);
         else ctx.clearRect(0, 0, width, height);
