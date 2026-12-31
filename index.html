@@ -58,14 +58,12 @@
     .disco-ball {
       position: absolute; bottom: 115px; right: 14px; width: 55px; height: 55px;
       border-radius: 50%; overflow: hidden; border: 1px solid #fff9;
-      background: radial-gradient(circle at 30% 23%, #fff, #c0c6c7 32%, #494c50 70%, #15171c);
-      box-shadow: 0 0 18px #fff9, 0 5px 14px #0007;
+      background: #5c5a59; box-shadow: 0 0 18px #fff9, 0 5px 14px #0009;
     }
     .disco-ball::before {
       content: ""; position: absolute; inset: 0;
-      background: repeating-linear-gradient(90deg, transparent 0 7px, #181a1cb0 8px 9px),
-        repeating-linear-gradient(0deg, transparent 0 6px, #202125a0 7px 8px);
-      animation: turn 3s ease-in-out infinite alternate;
+      background: url("inspiration.png") 60% 31% / 447% auto no-repeat;
+      animation: turn 14s linear infinite;
     }
     .disco-ball::after {
       content: ""; position: absolute; inset: -30%;
@@ -78,6 +76,11 @@
       box-shadow: 0 12px 35px #30282044;
     }
     .eyebrow { color: #6d512b; text-transform: uppercase; letter-spacing: .24em; font: 600 10px/1.6 system-ui, sans-serif; }
+    .cover-heading {
+      max-width: 100%; padding: 14px 18px; border-radius: 12px;
+      background: #fffaf1ed; border: 1px solid #fff;
+      box-shadow: 0 5px 18px #30282044;
+    }
     h1 { font-weight: normal; font-size: clamp(42px, 10vw, 56px); line-height: 1; margin: 12px 0; letter-spacing: -.035em; }
     h1 em { font-weight: normal; color: #88672e; }
     .cover-title { margin-bottom: 0; font-size: clamp(29px, 8vw, 43px); }
@@ -100,7 +103,7 @@
     .reveal { animation: rise .9s both; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes sweep { to { transform: rotate(360deg); } }
-    @keyframes turn { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+    @keyframes turn { to { transform: rotate(360deg); } }
     @keyframes shimmer { from { transform: translateX(-55%) rotate(10deg); } to { transform: translateX(55%) rotate(10deg); } }
     @media (max-width: 420px) { .card, #cover { min-height: 610px; } #greeting { margin: 110px 18px; } }
     @media (prefers-reduced-motion: reduce) { .reveal, .lights, .disco-ball::before, .disco-ball::after { animation: none; } }
@@ -114,7 +117,7 @@
       <img class="inspiration" src="inspiration.png" alt="">
       <div class="inside">
         <div id="cover">
-          <div><div class="eyebrow">A little surprise for you</div><h1 class="cover-title">Cheers to <em>2027</em></h1></div>
+          <div class="cover-heading"><div class="eyebrow">A little surprise for you</div><h1 class="cover-title">Cheers to <em>2027</em></h1></div>
           <div class="disco-ball" aria-hidden="true"></div>
           <button id="open" type="button">OPEN YOUR CARD ✦</button>
         </div>
